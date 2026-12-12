@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Animation Generator</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2563eb;
+    }
+
+    .description {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 25px;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.06);
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 0;
+    }
+
+    .control {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 7px;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+
+    button {
+      padding: 11px 15px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      background: #2563eb;
+      color: white;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .preview {
+      min-height: 260px;
+      background: #eff6ff;
+      border: 2px dashed #93c5fd;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .animated-box {
+      width: 110px;
+      height: 110px;
+      background: #2563eb;
+      color: white;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .download {
+      background: #059669;
+    }
+
+    .download:hover {
+      background: #047857;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #d1fae5;
+      padding: 18px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+      min-height: 180px;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 15px;
+      }
+
+      .main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slide {
+      from { transform: translateX(-100px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-45px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes zoom {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>CSS Animation Generator</h1>
+
+  <p class="description">
+    Tạo hiệu ứng chuyển động CSS và xem trước trực tiếp.
+  </p>
+
+  <div class="main">
+
+    <div class="panel">
+      <h2>Thiết lập hiệu ứng</h2>
+
+      <div class="control">
+        <label for="animationType">Loại hiệu ứng</label>
+        <select id="animationType">
+          <option value="fade">Fade In - Xuất hiện</option>
+          <option value="slide">Slide - Trượt ngang</option>
+          <option value="rotate">Rotate - Xoay</option>
+          <option value="bounce">Bounce - Nảy lên</option>
+          <option value="pulse">Pulse - Phóng to thu nhỏ</option>
+          <option value="zoom">Zoom - Phóng to xuất hiện</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="duration">Thời gian (giây)</label>
+        <input type="number" id="duration"
+               min="0.1" max="20" step="0.1" value="1">
+      </div>
+
+      <div class="control">
+        <label for="iteration">Số lần lặp</label>
+        <select id="iteration">
+          <option value="1">1 lần</option>
+          <option value="2">2 lần</option>
+          <option value="3">3 lần</option>
+          <option value="infinite">Vô hạn</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="timing">Tốc độ chuyển động</label>
+        <select id="timing">
+          <option value="ease">Ease</option>
+          <option value="linear">Linear</option>
+          <option value="ease-in">Ease In</option>
+          <option value="ease-out">Ease Out</option>
+          <option value="ease-in-out">Ease In Out</option>
+        </select>
+      </div>
+
+      <button id="previewBtn">Chạy thử hiệu ứng</button>
+
+      <p class="note">
+        Thay đổi các thông số để tạo hiệu ứng theo ý muốn.
+      </p>
+    </div>
+
+    <div class="panel">
+      <h2>Xem trước hiệu ứng</h2>
+
+      <div class="preview">
+        <div class="animated-box" id="animatedBox">
+          ANIMATION
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="replayBtn">Chạy lại</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel" style="margin-top:20px">
+    <h2>Mã CSS được tạo</h2>
+
+    <pre id="cssCode"></pre>
+
+    <div class="actions">
+      <button id="copyBtn">Sao chép CSS</button>
+      <button id="downloadBtn" class="download">
+        Tải file CSS
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const animationType = document.getElementById("animationType");
+  const durationInput = document.getElementById("duration");
+  const iterationInput = document.getElementById("iteration");
+  const timingInput = document.getElementById("timing");
+
+  const animatedBox = document.getElementById("animatedBox");
+  const cssCode = document.getElementById("cssCode");
+
+  const animationKeyframes = {
+    fade: `@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}`,
+
+    slide: `@keyframes slide {
+  from {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}`,
+
+    rotate: `@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}`,
+
+    bounce: `@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-45px); }
+}`,
+
+    pulse: `@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}`,
+
+    zoom: `@keyframes zoom {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}`
+  };
+
+  function getDuration() {
+    let value = Number(durationInput.value);
+
+    if (!Number.isFinite(value)) {
+      value = 1;
+    }
+
+    value = Math.max(0.1, Math.min(20, value));
+
+    durationInput.value = value;
+
+    return value;
+  }
+
+  function generateCSS() {
+    const type = animationType.value;
+    const duration = getDuration();
+    const iteration = iterationInput.value;
+    const timing = timingInput.value;
+
+    const animationCode = `.animated-element {
+  animation-name: ${type};
+  animation-duration: ${duration}s;
+  animation-timing-function: ${timing};
+  animation-iteration-count: ${iteration};
+}`;
+
+    const completeCSS =
+      animationKeyframes[type] + "\n\n" + animationCode;
+
+    cssCode.textContent = completeCSS;
+
+    return {
+      type,
+      duration,
+      iteration,
+      timing
+    };
+  }
+
+  function runAnimation() {
+    const settings = generateCSS();
+
+    animatedBox.style.animation = "none";
+
+    // Buộc trình duyệt cập nhật lại trạng thái animation
+    void animatedBox.offsetWidth;
+
+    animatedBox.style.animation =
+      `${settings.type} ${settings.duration}s ` +
+      `${settings.timing} ${settings.iteration}`;
+  }
+
+  document.getElementById("previewBtn")
+    .addEventListener("click", runAnimation);
+
+  document.getElementById("replayBtn")
+    .addEventListener("click", runAnimation);
+
+  [
+    animationType,
+    durationInput,
+    iterationInput,
+    timingInput
+  ].forEach(function(input) {
+    input.addEventListener("input", generateCSS);
+    input.addEventListener("change", generateCSS);
+  });
+
+  document.getElementById("copyBtn")
+    .addEventListener("click", async function() {
+      try {
+        await navigator.clipboard.writeText(cssCode.textContent);
+        alert("Đã sao chép mã CSS!");
+      } catch (error) {
+        alert("Không thể sao chép. Hãy thử mở trang bằng HTTPS.");
+      }
+    });
+
+  document.getElementById("downloadBtn")
+    .addEventListener("click", function() {
+      const blob = new Blob(
+        [cssCode.textContent],
+        { type: "text/css;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "animation-style.css";
+      link.click();
+
+      URL.revokeObjectURL(url);
+    });
+
+  generateCSS();
+</script>
+
+</body>
+</html>
